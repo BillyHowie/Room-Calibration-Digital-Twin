@@ -18,10 +18,37 @@ A digital twin is a method that uses real-time data from a physical location or 
 \\ \indent While simulations can help predict future outcomes, the data they use is fixed, and may differ from what is actually present in the real world. Digital twins solve this issue by gathering data in real time so the virtual environment is always accurate to reality, while being able to send data back as well. Digital twins come in many different types, from component twins that reflect individual components to process twins that span across multiple systems such as a solar farm or automotive plant. Typical applications that could be optimized by digital twins include research and development of new products, manufacturing operations, structural analysis, and urban planning. For instance, a digital twin of the power grid in a smart city would help not just with monitoring, but testing power allocation scenarios, such as a data center taking up more power than allotted for.
 \\ \indent One example of a digital twin is Wi-Fi signal strength in an indoor room. Since blindspots are not optimal, accurate measurements of signal strength indoors are essential to know how much power a router needs to output. The typical way to do this is to measure the received signal strength indicator (RSSI) physically at various test points indoors. However, a more efficient way would be to create a digital twin of the indoor space that measures RSSI throughout the entire room. This way, the signal strength at any location could be estimated instead of having to measure it physically. A digital twin would also make the testing of new materials effects on signal strength faster through simulation. [4] recently proposed a digital twin solution by recreating the environment with data from a LiDAR scan, and uses raytracing for accurate electromagnetic modeling of an indoor space. However, no ML techniques were used in estimating signal strength.
 \section{Problem Definition}
+The goal of this project is to create a digital twin of a indoor room/space that can estimate Wi-Fi signal strength and match the RF properties of materials in the real world. First, calibration will occur with RSSI measurements made in the real world at various training points (at least 20 for good coverage). Next, the digital twin should be able to estimate the signal strength at test points that differ from the training points. This estimate can be measured with the root mean squared error (RMSE) between simulated and measured RSSI in the real world. Testing will occur separately for 2.4 GHz and 5 GHz. The digital twin should also provide a 3D scene that is accurate to the real indoor space, with doors, windows, and large furniture included.
+\\ \begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{problem_figure.png}
+    \caption{Room Calibration}
+    \label{fig:placeholder}
+\end{figure}
 \section{Outline of Solution}
 \section{Deliverables and Success Criteria}
 \section{Project Plan}
 \section{Resources}
+\begin{enumerate}
+    \item Hardware
+    \begin{enumerate}
+        \item Dual-band router (2.4 GHz and 5 GHz)
+        \item Laptop or smartphone with suitable measurement capability
+        \item Laser distance meter
+        \item GPU workstation (RTX 3060 or higher suggested)
+    \end{enumerate}
+    \item Software
+    \begin{enumerate}
+        \item Sionna RT
+        \item Blender or existing indoor module
+        \item Python (NumPy, Matplotlib)
+        \item PyTorch
+    \end{enumerate}
+    \item Lab space
+    \begin{enumerate}
+        \item Indoor room with enough space and furniture
+    \end{enumerate}
+\end{enumerate}
 \section{References}
 {[1]}. Armstrong, Maggie Mae, et al. "What Is a Digital Twin?" IBM Think, IBM, 7 Aug. 2026, \url{www.ibm.com/think/topics/digital-twin}
 \\ {[2]}. "Digital Twin Market Size, Share \& Industry Analysis, By Type (Parts Twin, Product Twin, Process Twin, and System Twin), By Application (Predictive Maintenance, Business Optimization, Product Design \& Development, and Others), By Enterprise Type (Large Enterprises and SMEs), By End-user (Aerospace \& Defense, Automotive \& Transportation, Manufacturing, Healthcare, Retail, Energy \& Utilities, Real Estate, IT and Telecom, and Others), and Regional Forecast, 2026 - 2034." Fortune Business Insights, 16 Nov. 2026, \url{www.fortunebusinessinsights.com/digital-twin-market-106246}.
